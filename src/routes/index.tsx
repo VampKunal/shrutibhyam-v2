@@ -70,21 +70,26 @@ function Home() {
     // Data handling — must be above useEffect
     const heroCarousel = useMemo(() => {
         const christmasSlide = HERO_CAROUSEL[0];
+        const fallbackSlides = HERO_CAROUSEL.filter((slide) =>
+            !`${slide.imgDesktop} ${slide.imgMobile}`.toLowerCase().includes("backdrop2.webp")
+        );
         if (homeData?.heroCarousel?.length > 0) {
-            const cmsSlides = homeData.heroCarousel.map((h: any) => ({
-                imgDesktop: h.desktopImage,
-                imgMobile: h.mobileImage || h.desktopImage,
-                to: h.link || "/shop",
-                isVideo: false,
-                videoDesktop: undefined,
-            }));
+            const cmsSlides = homeData.heroCarousel
+                .filter((h: any) => !`${h.desktopImage || ""} ${h.mobileImage || ""}`.toLowerCase().includes("backdrop2.webp"))
+                .map((h: any) => ({
+                    imgDesktop: h.desktopImage,
+                    imgMobile: h.mobileImage || h.desktopImage,
+                    to: h.link || "/shop",
+                    isVideo: false,
+                    videoDesktop: undefined,
+                }));
             // If the CMS slides already include the Christmas gift box, don't duplicate it.
             if (cmsSlides.some((s: any) => s.to?.includes("christmas-gift-box") || s.to?.includes("diwali-gift-box"))) {
-                return cmsSlides;
+                return cmsSlides.length > 0 ? cmsSlides : fallbackSlides;
             }
-            return [christmasSlide, ...cmsSlides];
+            return cmsSlides.length > 0 ? [christmasSlide, ...cmsSlides] : fallbackSlides;
         }
-        return HERO_CAROUSEL;
+        return fallbackSlides;
     }, [homeData]);
 
     const partnersLogos = homeData?.partnersLogos?.length > 0 ? homeData.partnersLogos : null;

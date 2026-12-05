@@ -128,7 +128,6 @@ export const HERO_CAROUSEL = [
   { imgDesktop: "/christmas/Merry Christmas Naturally Soap Gift Box.webp", imgMobile: "/christmas/Merry Christmas Naturally Soap Gift Box.webp", to: "/shop/christmas-gift-box", isVideo: false, videoDesktop: undefined, imgClass: "object-cover", bgClass: "bg-[#FAF5F2]" },
   { imgDesktop: IMG.Home, imgMobile: IMG.Home, to: "/shop", isVideo: false, videoDesktop: undefined },
   { imgDesktop: IMG.Buy, imgMobile: IMG.Buy, to: "/shop", isVideo: false, videoDesktop: undefined },
-  { imgDesktop: IMG.yog, imgMobile: IMG.trust, to: "/yoga", isVideo: false, videoDesktop: undefined },
   { imgDesktop: IMG.Home, imgMobile: IMG.Home, to: "/events", isVideo: false, videoDesktop: undefined }
 ];
 
