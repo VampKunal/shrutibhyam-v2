@@ -39,6 +39,7 @@ async function getWooIdBySlug(slug: string): Promise<number | null> {
     "shrutibhyam-lavender-handmade-soap": 32,
     "shrutibhyam-french-clay-handmade-soap": 24,
     "diwali-gift-box": 187,
+    "christmas-gift-box": 187,
   };
   if (staticMap[slug]) return staticMap[slug];
 
@@ -62,7 +63,7 @@ async function getSlugByWooId(wooId: number): Promise<string> {
     36: "shrutibhyam-haldi-handmade-soap",
     32: "shrutibhyam-lavender-handmade-soap",
     24: "shrutibhyam-french-clay-handmade-soap",
-    187: "diwali-gift-box",
+    187: "christmas-gift-box",
   };
   if (reverseStaticMap[wooId]) return reverseStaticMap[wooId];
 

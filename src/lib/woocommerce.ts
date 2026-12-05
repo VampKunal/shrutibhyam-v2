@@ -38,7 +38,7 @@ function extractFirstImageFromHtml(html: string): string | null {
  */
 export function getProductFallbackImage(nameOrSlug: string): string {
   const lower = nameOrSlug.toLowerCase();
-  if (lower.includes("diwali")) return "/vertical_diwali.PNG";
+  if (lower.includes("christmas-gift-box") || lower.includes("christmas gift box")) return "/christmas/christmas-vert.jpeg";
   if (lower.includes("neem")) return IMG.faceOil;
   if (lower.includes("haldi")) return IMG.faceOil;
   if (lower.includes("lavender")) return IMG.serum;
@@ -72,22 +72,21 @@ export function mapWooCommerceProduct(wpProduct: any): LocalProduct {
     : extractFirstImageFromHtml(wpProduct.description)
     || extractFirstImageFromHtml(wpProduct.short_description);
 
-  const isDiwali = wpProduct.slug === "diwali-gift-box" || (wpProduct.name && wpProduct.name.toLowerCase().includes("diwali"));
-  if (isDiwali) {
-    image = "/vertical_diwali.PNG";
-    if (!galleryImages.includes("/vertical_diwali.PNG")) galleryImages.unshift("/vertical_diwali.PNG");
-    if (!galleryImages.includes("/horizontal_diwali2.PNG")) galleryImages.push("/horizontal_diwali2.PNG");
+  const isChristmasGiftBox = ["christmas-gift-box", "diwali-gift-box"].includes(wpProduct.slug) || (wpProduct.name && /christmas gift box/i.test(wpProduct.name));
+  if (isChristmasGiftBox) {
+    image = "/christmas/christmas-vert.jpeg";
+    galleryImages.splice(0, galleryImages.length, "/christmas/christmas-vert.jpeg", "/christmas/santa-vert.jpeg");
   } else if (!image) {
     image = getProductFallbackImage(wpProduct.slug || wpProduct.name || "");
   }
 
   return {
-    slug: wpProduct.slug || "",
-    name: wpProduct.name || "",
+    slug: isChristmasGiftBox ? "christmas-gift-box" : wpProduct.slug || "",
+    name: isChristmasGiftBox ? "Shrutibhyam Christmas Gift Box" : wpProduct.name || "",
     tag: tag,
     categories: categories,
     subtitle: subtitle,
-    price: parseFloat(wpProduct.price || "0"),
+    price: isChristmasGiftBox ? 999 : parseFloat(wpProduct.price || "0"),
     regularPrice: wpProduct.regular_price ? parseFloat(wpProduct.regular_price) : undefined,
     onSale: !!wpProduct.on_sale,
     image: image,
@@ -99,12 +98,12 @@ export function mapWooCommerceProduct(wpProduct: any): LocalProduct {
   };
 }
 
-export function isDiwaliProduct(product: Pick<LocalProduct, "slug" | "name">): boolean {
-  return `${product.slug} ${product.name}`.toLowerCase().includes("diwali");
+export function isChristmasGiftBox(product: Pick<LocalProduct, "slug" | "name">): boolean {
+  return product.slug === "christmas-gift-box" || product.slug === "diwali-gift-box" || /christmas gift box/i.test(product.name);
 }
 
 export function isSoapProduct(product: LocalProduct): boolean {
-  if (isDiwaliProduct(product)) return false;
+  if (isChristmasGiftBox(product)) return false;
 
   const productText = [
     product.name,

@@ -15,7 +15,7 @@ import {
 export const WOOCOMMERCE_DEFAULT_URL = "https://your-woocommerce-store.com";
 
 export const FIRST_ORDER_PROMO_MSG = "Sign up to get 10% off on your first order";
-export const SHIPPING_PROMO_MSG = "Free Razorpay shipping on 2+ soaps and Diwali packs | COD shipping ₹60";
+export const SHIPPING_PROMO_MSG = "Free Razorpay shipping on 2+ soaps and Christmas gift boxes | COD shipping ₹60";
 export const MARQUEE_MSG = `${FIRST_ORDER_PROMO_MSG} | ${SHIPPING_PROMO_MSG}`;
 
 // Shared Contact details
@@ -78,14 +78,14 @@ export const IMG = {
 // Local product catalog fallbacks
 export const PRODUCTS = [
   {
-    slug: "diwali-gift-box",
-    name: "Shrutibhyam Diwali Gift Box",
+    slug: "christmas-gift-box",
+    name: "Shrutibhyam Christmas Gift Box",
     tag: "Festive Gifting",
-    subtitle: "Roshni ghar mein, glow chehre pe ✨",
-    price: 1199,
+    subtitle: "Give the gift of slow, mindful self-care this Christmas.",
+    price: 999,
     regularPrice: 1500,
     onSale: true,
-    image: "/vertical_diwali.PNG",
+    image: "/christmas/christmas-vert.jpeg",
     wooId: 187,
   },
   { slug: "shrutibhyam-neem-handmade-soap", name: "Shrutibhyam Neem Handmade Soap", tag: "Skincare", subtitle: "Pure Care, Naturally", price: 350, regularPrice: 500, onSale: true, image: "https://checkout.shrutibhyam.com/wp-content/uploads/2026/06/1-3.avif", wooId: 40 },
@@ -125,7 +125,7 @@ export const MARQUEE = [
 
 // Home carousel slides
 export const HERO_CAROUSEL = [
-  { imgDesktop: "/horizontal_diwali2.PNG", imgMobile: "/vertical_diwali.PNG", to: "/shop/diwali-gift-box", isVideo: false, videoDesktop: undefined, imgClass: "object-contain bg-[#FAF5F2]", bgClass: "bg-[#FAF5F2]" },
+  { imgDesktop: "/christmas/Merry Christmas Naturally Soap Gift Box.png", imgMobile: "/christmas/Merry Christmas Naturally Soap Gift Box.png", to: "/shop/christmas-gift-box", isVideo: false, videoDesktop: undefined, imgClass: "object-contain bg-[#FAF5F2]", bgClass: "bg-[#FAF5F2]" },
   { imgDesktop: IMG.Home, imgMobile: IMG.Home, to: "/shop", isVideo: false, videoDesktop: undefined },
   { imgDesktop: IMG.Buy, imgMobile: IMG.Buy, to: "/shop", isVideo: false, videoDesktop: undefined },
   { imgDesktop: IMG.yog, imgMobile: IMG.trust, to: "/yoga", isVideo: false, videoDesktop: undefined },
@@ -134,7 +134,7 @@ export const HERO_CAROUSEL = [
 
 export const SHIPPING_FAQ = {
   q: "How does shipping work?",
-  a: "One soap ships for ₹60. Buy 2 or more soaps for free shipping with Razorpay. Diwali packs ship free with Razorpay. COD shipping is ₹60.",
+  a: "One soap ships for ₹60. Buy 2 or more soaps for free shipping with Razorpay. Christmas gift boxes ship free with Razorpay. COD shipping is ₹60.",
 };
 
 // Home Frequently Asked Questions
@@ -276,7 +276,7 @@ export const PRODUCT_DETAILS: Record<string, DetailContent> = {
 export const COMMON_ACCORDIONS = [
   { title: "Specifications", body: `Weight: 100g. Handcrafted in small batches. Shelf life: 24 months.` },
   { title: "Care Instructions", body: "Store in a cool, dry place away from direct sunlight. Use a well-draining soap dish." },
-  { title: "Shipping", body: "Dispatched within 24-48 hours. One soap ships for ₹60. Buy 2 or more soaps for free shipping with Razorpay. Diwali packs ship free with Razorpay. COD shipping is ₹60." },
+  { title: "Shipping", body: "Dispatched within 24-48 hours. One soap ships for ₹60. Buy 2 or more soaps for free shipping with Razorpay. Christmas gift boxes ship free with Razorpay. COD shipping is ₹60." },
 
 ];
 

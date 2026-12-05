@@ -1,4 +1,4 @@
-import { createFileRoute, notFound, Link, useRouter, defer } from "@tanstack/react-router";
+import { createFileRoute, notFound, Link, redirect, useRouter, defer } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import { SiteLayout } from "@/components/site/Layout";
 import {
@@ -22,7 +22,7 @@ import {
   Upload,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { DiwaliProductView } from "@/components/site/DiwaliProductView";
+import { ChristmasGiftBoxView } from "@/components/site/ChristmasGiftBoxView";
 import { getWooProductBySlug, getWooProducts } from "@/lib/api/woocommerce.functions";
 import { getProductEnrichment, getSiteSettings } from "@/lib/api/sanity.functions";
 import {
@@ -39,7 +39,7 @@ import {
   deleteComment,
 } from "@/lib/api/comments.functions";
 import { useAuth } from "@/context/AuthContext";
-import { isSoapProduct, parseProductDescription } from "@/lib/woocommerce";
+import { isChristmasGiftBox, isSoapProduct, parseProductDescription } from "@/lib/woocommerce";
 import { useWishlist } from "@/hooks/useWishlist";
 import { PriceDisplay } from "@/components/ui/PriceDisplay";
 import { StarRating } from "@/components/ui/StarRating";
@@ -60,6 +60,9 @@ export const Route = createFileRoute("/shop/$slug")({
     const product = await productPromise;
 
     if (!product) throw notFound();
+    if (slug === "diwali-gift-box") {
+      throw redirect({ to: "/shop/$slug", params: { slug: "christmas-gift-box" }, replace: true });
+    }
 
     return { 
       product,
@@ -127,8 +130,8 @@ function Product() {
     staleTime: 1000 * 60 * 5,
   });
 
-  if (product.slug === "diwali-gift-box") {
-    return <DiwaliProductView product={product} allProducts={allProducts} />;
+  if (isChristmasGiftBox(product)) {
+    return <ChristmasGiftBoxView product={product} allProducts={allProducts} />;
   }
 
   const similarProducts = allProducts.filter((p: any) => p.slug !== product.slug).slice(0, 4);

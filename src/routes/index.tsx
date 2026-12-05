@@ -69,7 +69,7 @@ function Home() {
 
     // Data handling — must be above useEffect
     const heroCarousel = useMemo(() => {
-        const diwaliSlide = HERO_CAROUSEL[0];
+        const christmasSlide = HERO_CAROUSEL[0];
         if (homeData?.heroCarousel?.length > 0) {
             const cmsSlides = homeData.heroCarousel.map((h: any) => ({
                 imgDesktop: h.desktopImage,
@@ -78,11 +78,11 @@ function Home() {
                 isVideo: false,
                 videoDesktop: undefined,
             }));
-            // If the CMS slides already include diwali, don't duplicate
-            if (cmsSlides.some((s: any) => s.to?.includes("diwali"))) {
+            // If the CMS slides already include the Christmas gift box, don't duplicate it.
+            if (cmsSlides.some((s: any) => s.to?.includes("christmas-gift-box") || s.to?.includes("diwali-gift-box"))) {
                 return cmsSlides;
             }
-            return [diwaliSlide, ...cmsSlides];
+            return [christmasSlide, ...cmsSlides];
         }
         return HERO_CAROUSEL;
     }, [homeData]);

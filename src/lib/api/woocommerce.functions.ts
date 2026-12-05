@@ -61,17 +61,17 @@ export const getWooProducts = createServerFn({ method: "GET" })
       const wpProducts = await fetchWooCommerce("products?per_page=100&status=publish&_fields=id,name,slug,price,regular_price,sale_price,on_sale,images,categories");
       if (Array.isArray(wpProducts)) {
         const mapped = wpProducts.map(mapWooCommerceProduct);
-        const diwaliIndex = mapped.findIndex(p => p.slug === "diwali-gift-box");
-        if (diwaliIndex > 0) {
-          const [diwali] = mapped.splice(diwaliIndex, 1);
-          mapped.unshift(diwali);
-        } else if (diwaliIndex === -1) {
-          const fallback = PRODUCTS.find(p => p.slug === "diwali-gift-box");
+        const giftBoxIndex = mapped.findIndex(p => p.slug === "christmas-gift-box");
+        if (giftBoxIndex > 0) {
+          const [giftBox] = mapped.splice(giftBoxIndex, 1);
+          mapped.unshift(giftBox);
+        } else if (giftBoxIndex === -1) {
+          const fallback = PRODUCTS.find(p => p.slug === "christmas-gift-box");
           if (fallback) {
             mapped.unshift({
               ...fallback,
               categories: ["Festive Gifting", "Handcrafted"],
-              galleryImages: ["/vertical_diwali.PNG", "/horizontal_diwali2.PNG"],
+              galleryImages: ["/christmas/christmas-vert.jpeg", "/christmas/santa-vert.jpeg"],
             });
           }
         }
@@ -80,14 +80,14 @@ export const getWooProducts = createServerFn({ method: "GET" })
       return PRODUCTS.map(p => ({
         ...p,
         categories: [p.tag],
-        galleryImages: p.slug === "diwali-gift-box" ? ["/vertical_diwali.PNG", "/horizontal_diwali2.PNG"] : [p.image],
+        galleryImages: p.slug === "christmas-gift-box" ? ["/christmas/christmas-vert.jpeg", "/christmas/santa-vert.jpeg"] : [p.image],
       }));
     } catch (error) {
       console.error("Error in getWooProducts server function:", error);
       return PRODUCTS.map(p => ({
         ...p,
         categories: [p.tag],
-        galleryImages: p.slug === "diwali-gift-box" ? ["/vertical_diwali.PNG", "/horizontal_diwali2.PNG"] : [p.image],
+        galleryImages: p.slug === "christmas-gift-box" ? ["/christmas/christmas-vert.jpeg", "/christmas/santa-vert.jpeg"] : [p.image],
       }));
     }
   });
@@ -98,31 +98,37 @@ export const getWooProducts = createServerFn({ method: "GET" })
 export const getWooProductBySlug = createServerFn({ method: "GET" })
   .validator(z.string())
   .handler(async ({ data: slug }): Promise<LocalProduct | null> => {
+    // Keep the existing WooCommerce product and ID while exposing the new storefront slug.
+    const requestedWooSlug = slug === "diwali-gift-box" ? "diwali-gift-box" : slug;
     try {
       const { fetchWooCommerce } = await import("./wp.server");
       const t0 = performance.now();
-      const wpProducts = await fetchWooCommerce(`products?slug=${encodeURIComponent(slug)}&status=publish&_fields=id,name,slug,price,regular_price,sale_price,on_sale,images,categories,short_description,description`);
+      let wpProducts = await fetchWooCommerce(`products?slug=${encodeURIComponent(requestedWooSlug)}&status=publish&_fields=id,name,slug,price,regular_price,sale_price,on_sale,images,categories,short_description,description`);
+      if ((!Array.isArray(wpProducts) || wpProducts.length === 0) && slug === "christmas-gift-box") {
+        // Support the current WooCommerce slug until it is changed there as well.
+        wpProducts = await fetchWooCommerce("products?slug=diwali-gift-box&status=publish&_fields=id,name,slug,price,regular_price,sale_price,on_sale,images,categories,short_description,description");
+      }
       
       if (Array.isArray(wpProducts) && wpProducts.length > 0) {
         return mapWooCommerceProduct(wpProducts[0]);
       }
-      const fallback = PRODUCTS.find(p => p.slug === slug);
+      const fallback = PRODUCTS.find(p => p.slug === "christmas-gift-box" && (slug === "christmas-gift-box" || slug === "diwali-gift-box")) || PRODUCTS.find(p => p.slug === slug);
       if (fallback) {
         return {
           ...fallback,
           categories: [fallback.tag],
-          galleryImages: fallback.slug === "diwali-gift-box" ? ["/vertical_diwali.PNG", "/horizontal_diwali2.PNG"] : [fallback.image],
+          galleryImages: fallback.slug === "christmas-gift-box" ? ["/christmas/christmas-vert.jpeg", "/christmas/santa-vert.jpeg"] : [fallback.image],
         };
       }
       return null;
     } catch (error) {
       console.error(`Error in getWooProductBySlug for slug "${slug}":`, error);
-      const fallback = PRODUCTS.find(p => p.slug === slug);
+      const fallback = PRODUCTS.find(p => p.slug === "christmas-gift-box" && (slug === "christmas-gift-box" || slug === "diwali-gift-box")) || PRODUCTS.find(p => p.slug === slug);
       if (fallback) {
         return {
           ...fallback,
           categories: [fallback.tag],
-          galleryImages: fallback.slug === "diwali-gift-box" ? ["/vertical_diwali.PNG", "/horizontal_diwali2.PNG"] : [fallback.image],
+          galleryImages: fallback.slug === "christmas-gift-box" ? ["/christmas/christmas-vert.jpeg", "/christmas/santa-vert.jpeg"] : [fallback.image],
         };
       }
       return null;

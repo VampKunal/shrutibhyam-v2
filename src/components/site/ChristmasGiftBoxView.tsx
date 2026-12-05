@@ -24,20 +24,20 @@ import {
   ArrowRight
 } from "lucide-react";
 
-interface DiwaliProductViewProps {
+interface ChristmasGiftBoxViewProps {
   product: LocalProduct;
   allProducts?: LocalProduct[];
 }
 
-export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductViewProps) {
+export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGiftBoxViewProps) {
   const { addToCart, toggleCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
 
   const [qty, setQty] = useState(1);
-  const [activeImage, setActiveImage] = useState("/vertical_diwali.PNG");
+  const [activeImage, setActiveImage] = useState("/christmas/christmas-vert.jpeg");
   const [copied, setCopied] = useState(false);
 
-  const images = ["/vertical_diwali.PNG", "/horizontal_diwali2.PNG"];
+  const images = ["/christmas/christmas-vert.jpeg", "/christmas/santa-vert.jpeg"];
 
   const handleAddToCart = () => {
     addToCart(product, qty);
@@ -53,8 +53,8 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({
-          title: "Shrutibhyam Diwali Gift Box",
-          text: "Roshni ghar mein, glow chehre pe ✨ — Shrutibhyam Diwali Gift Box",
+          title: "Shrutibhyam Christmas Gift Box",
+          text: "Give the gift of slow, mindful self-care this Christmas.",
           url: window.location.href,
         });
         return;
@@ -71,31 +71,31 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
 
   const signatureSoaps = [
     {
-      name: "Earthy Turmeric",
-      tag: "Brightening & Glow",
-      desc: "Warm turmeric & pure botanical oils for natural glow, barrier healing & radiance.",
+      name: "Lavender Calm",
+      tag: "Soothing & calming",
+      desc: "Made with lavender essential oil and lavender buds. A soft, soothing bar for unwinding at the end of the day.",
       image: "https://checkout.shrutibhyam.com/wp-content/uploads/2026/06/2-2.avif",
     },
     {
-      name: "Lavender Calm",
-      tag: "Soothing & Hydrating",
-      desc: "Pure French lavender essential oil & rich shea butter for deep nourishment and nervous system calming.",
+      name: "Earthy Turmeric",
+      tag: "Warm & glow giving",
+      desc: "Made with turmeric, the golden spice of Indian skincare tradition. A warm, earthy bar for skin that glows.",
       image: "https://checkout.shrutibhyam.com/wp-content/uploads/2026/06/1-1.avif",
     },
     {
       name: "Neem Purify",
-      tag: "Clarifying & Detox",
-      desc: "Cold-pressed neem & tea tree for clarifying blemish defense, purification & oil balance.",
+      tag: "Fresh & purifying",
+      desc: "Made with neem oil and neem powder for a deep, fresh cleanse. A classic Ayurvedic favourite for everyday care.",
       image: "https://checkout.shrutibhyam.com/wp-content/uploads/2026/06/1-3.avif",
-    },
-    {
-      name: "French Clay Detox",
-      tag: "Pore Cleansing & Smooth",
-      desc: "Mineral-rich French green clay gently drawing out impurities while keeping skin supple.",
-      image: "https://checkout.shrutibhyam.com/wp-content/uploads/2026/06/2.avif",
     },
   ];
 
+  const christmasFaqs = [
+    { q: "Can I choose which soaps I get?", a: "The soaps are a surprise, handpicked by us from Lavender Calm, Earthy Turmeric and Neem Purify. If you have a specific concern, such as a sensitivity to an ingredient, mention it in the order notes and we'll do our best to help." },
+    { q: "Are the soaps vegan?", a: "Yes. Every Shrutibhyam soap is 100% vegan and free from parabens, sulfates, synthetic colours and synthetic fragrances." },
+    { q: "Is it suitable for kids?", a: "Yes. Our soaps are gentle enough for the whole family, including children." },
+    { q: "Can I order more than one box?", a: "Of course. For larger or corporate orders, get in touch and we'll be happy to help." },
+  ];
   const otherProducts = allProducts.filter((p) => p.slug !== product.slug).slice(0, 4);
 
   return (
@@ -103,9 +103,9 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
       {/* Top Festive Announcement Banner */}
       <div className="bg-gradient-to-r from-amber-950 via-amber-900 to-amber-950 text-amber-100 text-xs py-3 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2 border-b border-amber-800/60 shadow-xs">
         <Sparkles size={14} className="text-amber-300 animate-pulse shrink-0" />
-        <span className="font-serif italic font-semibold">Roshni ghar mein, glow chehre pe ✨</span>
+        <span className="font-serif italic font-semibold">A little Christmas care, wrapped with love</span>
         <span className="hidden sm:inline text-amber-400/80">•</span>
-        <span className="hidden sm:inline">🪔 Diwali price ₹1,199 valid till 8th November</span>
+        <span className="hidden sm:inline">🎄 Limited Christmas Edition</span>
         <span className="hidden sm:inline text-amber-400/80">•</span>
         <span className="hidden md:inline">🚚 Free shipping with Razorpay · COD shipping ₹60</span>
         <Sparkles size={14} className="text-amber-300 animate-pulse shrink-0" />
@@ -122,7 +122,7 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
               ← Back to Shop
             </Link>
             <span className="text-[11px] uppercase tracking-wider font-semibold text-amber-900 bg-amber-100/90 px-3.5 py-1 rounded-full border border-amber-300">
-              🪔 Diwali Special • Limited Stock
+              🎄 Christmas Special • Limited Edition
             </span>
           </div>
 
@@ -144,7 +144,7 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
                   >
                     <img
                       src={img}
-                      alt={`Diwali Gift Box View ${idx + 1}`}
+                      alt={`Christmas Gift Box View ${idx + 1}`}
                       className="w-full h-full object-cover rounded-xl"
                     />
                   </button>
@@ -155,7 +155,7 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
               <div className="relative flex-1 bg-[#FAF5F2] rounded-3xl overflow-hidden border border-amber-200/90 shadow-xl max-h-[750px] flex items-center justify-center p-3 sm:p-5">
                 <img
                   src={activeImage}
-                  alt="Shrutibhyam Diwali Gift Box"
+                  alt="Shrutibhyam Christmas Gift Box"
                   className="w-full h-full object-contain rounded-2xl max-h-[700px] transition-transform duration-500 hover:scale-[1.01]"
                   fetchPriority="high"
                 />
@@ -163,11 +163,11 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
                 {/* Floating Badges */}
                 <div className="absolute top-4 left-4 bg-amber-800/90 backdrop-blur-xs text-white text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1.5">
                   <Sparkles size={12} className="text-amber-300" />
-                  Diwali Edition
+                  Christmas Edition
                 </div>
 
                 <div className="absolute top-4 right-4 bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-md">
-                  Save ₹301
+                  Limited Edition
                 </div>
               </div>
             </div>
@@ -187,12 +187,12 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
                 </div>
 
                 <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl text-primary leading-tight">
-                  Shrutibhyam Diwali Gift Box
+                  Shrutibhyam Christmas Gift Box
                 </h1>
 
                 {/* Catchy Hook */}
                 <p className="text-xl sm:text-2xl text-amber-900 font-serif italic">
-                  Roshni ghar mein, glow chehre pe ✨
+                  Give the gift of slow, mindful self-care this Christmas.
                 </p>
 
                 <p className="text-xs uppercase tracking-[0.2em] text-on-surface-variant font-semibold">
@@ -204,24 +204,23 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
               <div className="bg-gradient-to-br from-amber-50 via-amber-50/70 to-orange-50/50 border border-amber-200 rounded-2xl p-5 mb-6 shadow-xs">
                 <div className="flex items-baseline gap-3 mb-2">
                   <span className="font-display text-3xl sm:text-4xl font-bold text-primary">
-                    ₹1,199
+                    ₹{product.price.toLocaleString("en-IN")}
                   </span>
-                  <span className="text-lg text-on-surface-variant line-through font-medium">
-                    ₹1,500
-                  </span>
-                  <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-200">
-                    Save ₹301 (20% OFF)
-                  </span>
+                  {product.regularPrice && product.regularPrice > product.price && (
+                    <span className="text-lg text-on-surface-variant line-through font-medium">
+                      ₹{product.regularPrice.toLocaleString("en-IN")}
+                    </span>
+                  )}
                 </div>
 
                 <div className="space-y-2 pt-2 border-t border-amber-200/60 text-xs">
                   <p className="text-amber-900 font-bold flex items-center gap-2">
-                    <span>🪔</span>
-                    <span>Diwali price, valid till <strong>8th November</strong></span>
+                    <span>🎄</span>
+                    <span>Limited Christmas Edition</span>
                   </p>
                   <p className="text-amber-900 flex items-center gap-2 font-medium">
                     <span>🎁</span>
-                    <span><strong className="text-amber-950 font-bold">3 festive candles FREE</strong> in every box</span>
+                    <span><strong className="text-amber-950 font-bold">Christmas candles FREE</strong> in every box</span>
                   </p>
                   <p className="text-emerald-700 flex items-center gap-2 font-medium">
                     <Truck size={14} className="text-emerald-700 shrink-0" />
@@ -233,31 +232,31 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
               {/* Your Box Includes (Primary Checklist) */}
               <div className="bg-white border-2 border-amber-200 rounded-2xl p-5 mb-6 shadow-sm">
                 <h3 className="font-display text-base text-primary font-bold mb-3 flex items-center gap-2">
-                  <span>✨</span> Your Box Includes:
+                  <span>✨</span> What's inside
                 </h3>
                 <ul className="space-y-2.5 text-xs text-primary">
                   <li className="flex items-start gap-2.5">
                     <span className="text-emerald-600 font-bold text-sm leading-none mt-0.5">✔️</span>
                     <span className="leading-relaxed">
-                      <strong>2 surprise handcrafted cold process soaps</strong> 🎉
+                      <strong>2 surprise Shrutibhyam cold-process soap bars (100 g each)</strong>
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-emerald-600 font-bold text-sm leading-none mt-0.5">✔️</span>
                     <span className="leading-relaxed">
-                      <strong>Natural loofah</strong> for daily skin polish & exfoliation
+                      <strong>1 natural loofah</strong>
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-emerald-600 font-bold text-sm leading-none mt-0.5">✔️</span>
                     <span className="leading-relaxed">
-                      <strong>Premium keepsake gift box</strong> with red satin ribbon handle
+                      <strong>A reusable red gift box with satin ribbon</strong>
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5 bg-amber-50 p-2.5 rounded-xl border border-amber-200/80">
                     <span className="text-base leading-none">🎁</span>
                     <span className="text-amber-950 font-semibold leading-relaxed">
-                      <strong>FREE:</strong> Motichoor Laddoo, Gujiya and Sutli Bomb candles
+                      <strong>FREE:</strong> Christmas candles
                     </span>
                   </li>
                 </ul>
@@ -348,21 +347,21 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
           <div className="bg-white rounded-3xl p-8 md:p-12 border-2 border-amber-200/90 shadow-md">
             <div className="max-w-[800px] mx-auto text-center space-y-4 mb-12">
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-800 bg-amber-100 px-3.5 py-1.5 rounded-full border border-amber-200">
-                The Surprise Element
+                A little Christmas surprise
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-primary">
-                The Surprise in Every Box 🎉
+                Your surprise soaps
               </h2>
               <blockquote className="text-base sm:text-lg text-primary/90 leading-relaxed font-serif italic bg-amber-50/60 p-6 rounded-2xl border border-amber-200/70">
-                “Every box holds 2 of our 4 signature soaps (Earthy Turmeric, Lavender Calm, Neem Purify and French Clay Detox), handpicked by us. Each soap is pure, natural and made with love, so whichever two you get, your skin will thank you ✨”
+                Every box holds two handpicked bars from our signature range. Opening the box is part of the gift.
               </blockquote>
             </div>
 
-            {/* The 4 Signature Soaps Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {signatureSoaps.map((soap, idx) => (
+            {/* Signature surprise soaps */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {signatureSoaps.map((soap) => (
                 <div
-                  key={idx}
+                  key={soap.name}
                   className="bg-cream-bg rounded-2xl p-5 border border-amber-200/80 hover:border-amber-400 transition-all flex flex-col justify-between shadow-xs hover:shadow-sm"
                 >
                   <div>
@@ -405,7 +404,7 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
               Everything Inside Your Box
             </h2>
             <p className="text-sm text-on-surface-variant leading-relaxed">
-              Curated with pure botanical care, handcrafted in Gurugram, and packaged ready to celebrate.
+              Give the gift of slow, mindful self-care this Christmas.
             </p>
           </div>
 
@@ -423,7 +422,7 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
                   2 Surprise Handcrafted Cold Process Soaps 🎉
                 </h3>
                 <p className="text-xs text-on-surface-variant leading-relaxed">
-                  Two artisan spa bars handpicked from Earthy Turmeric, Lavender Calm, Neem Purify, or French Clay Detox. Cured for 4 weeks.
+                  Two surprise Shrutibhyam cold-process soap bars, 100 g each, handpicked from Lavender Calm, Earthy Turmeric and Neem Purify.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-soft-beige/60 text-[11px] font-semibold text-emerald-700 flex items-center gap-1.5">
@@ -462,10 +461,10 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
                   Luxury Packaging
                 </span>
                 <h3 className="font-display text-lg text-primary mb-2 font-bold">
-                  Premium Keepsake Gift Box
+                  Reusable Red Gift Box
                 </h3>
                 <p className="text-xs text-on-surface-variant leading-relaxed">
-                  High-durability rigid festive gift box featuring a rich red satin handle and eco-friendly crinkled paper cushioning.
+                  A reusable red gift box tied with a satin ribbon, ready to give.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-soft-beige/60 text-[11px] font-semibold text-emerald-700 flex items-center gap-1.5">
@@ -477,22 +476,41 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
             <div className="bg-gradient-to-br from-amber-50 to-orange-50/70 rounded-2xl p-6 border-2 border-amber-300 shadow-sm flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-2xl mb-4">
-                  🪔
+                  🎄
                 </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-white bg-amber-700 px-2.5 py-1 rounded-full inline-block mb-2">
-                  FREE Festive Gift
+                  FREE Christmas Gift
                 </span>
                 <h3 className="font-display text-lg text-primary mb-2 font-bold">
-                  FREE: Motichoor Laddoo, Gujiya & Sutli Bomb Candles
+                  Christmas Candles (Free Gift)
                 </h3>
                 <p className="text-xs text-on-surface-variant leading-relaxed">
-                  3 handcrafted decorative candles made of 100% clean-burning wax. Festive nostalgia with zero toxic smoke or pollution.
+                  Christmas candles, included as our free gift to you.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-amber-200/80 text-[11px] font-bold text-amber-900 flex items-center gap-1.5">
-                <Sparkles size={14} /> 3 Free Candles in Every Box
+                <Sparkles size={14} /> Christmas candles included
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Christmas gift box FAQs */}
+      <section className="bg-cream-bg py-16 md:py-20 border-t border-soft-beige">
+        <div className="max-w-[900px] mx-auto px-4 md:px-8">
+          <h2 className="font-display text-3xl sm:text-4xl text-primary text-center mb-8">
+            Frequently asked questions
+          </h2>
+          <div className="space-y-3">
+            {christmasFaqs.map((faq) => (
+              <details key={faq.q} className="group bg-white rounded-2xl border border-soft-beige p-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-primary">
+                  {faq.q}<span className="text-amber-700 transition-transform group-open:rotate-180">⌄</span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-on-surface-variant">{faq.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
@@ -524,7 +542,7 @@ export function DiwaliProductView({ product, allProducts = [] }: DiwaliProductVi
                 <Instagram size={16} /> DM @shrutibhyam
               </a>
               <a
-                href="https://wa.me/918884399876?text=Hi%20Shrutibhyam,%20I'm%20interested%20in%20bulk/corporate%20orders%20for%20the%20Diwali%20Gift%20Box!"
+                href="https://wa.me/918884399876?text=Hi%20Shrutibhyam,%20I'm%20interested%20in%20bulk/corporate%20orders%20for%20the%20Christmas%20Gift%20Box!"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-emerald-700 text-white text-xs font-bold uppercase tracking-[0.14em] px-6 py-4 rounded-xl hover:bg-emerald-800 transition-colors flex items-center justify-center gap-2 shadow-sm"
