@@ -125,7 +125,7 @@ export const MARQUEE = [
 
 // Home carousel slides
 export const HERO_CAROUSEL = [
-  { imgDesktop: "/christmas/Merry Christmas Naturally Soap Gift Box.png", imgMobile: "/christmas/Merry Christmas Naturally Soap Gift Box.png", to: "/shop/christmas-gift-box", isVideo: false, videoDesktop: undefined, imgClass: "object-contain bg-[#FAF5F2]", bgClass: "bg-[#FAF5F2]" },
+  { imgDesktop: "/christmas/Merry Christmas Naturally Soap Gift Box.webp", imgMobile: "/christmas/Merry Christmas Naturally Soap Gift Box.webp", to: "/shop/christmas-gift-box", isVideo: false, videoDesktop: undefined, imgClass: "object-cover", bgClass: "bg-[#FAF5F2]" },
   { imgDesktop: IMG.Home, imgMobile: IMG.Home, to: "/shop", isVideo: false, videoDesktop: undefined },
   { imgDesktop: IMG.Buy, imgMobile: IMG.Buy, to: "/shop", isVideo: false, videoDesktop: undefined },
   { imgDesktop: IMG.yog, imgMobile: IMG.trust, to: "/yoga", isVideo: false, videoDesktop: undefined },
