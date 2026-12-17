@@ -130,8 +130,16 @@ function Product() {
     staleTime: 1000 * 60 * 5,
   });
 
+  const reviews = (
+    <ReviewsSection productSlug={product.slug} comments={comments} isLoading={commentsLoading} />
+  );
+
   if (isChristmasGiftBox(product)) {
-    return <ChristmasGiftBoxView product={product} allProducts={allProducts} />;
+    return (
+      <ChristmasGiftBoxView product={product} allProducts={allProducts}>
+        {reviews}
+      </ChristmasGiftBoxView>
+    );
   }
 
   const similarProducts = allProducts.filter((p: any) => p.slug !== product.slug).slice(0, 4);
@@ -778,8 +786,7 @@ function Product() {
         </div>
       </section>
 
-      {/* 9. CUSTOMER REVIEWS SECTION (With Image Upload) */}
-      <ReviewsSection productSlug={product.slug} comments={comments} isLoading={commentsLoading} />
+      {reviews}
     </SiteLayout>
   );
 }
@@ -833,6 +840,7 @@ function ReviewsSection({ productSlug, comments, isLoading }: ReviewsSectionProp
     );
   }
 
+  const productReviews = comments.filter((c) => !c.isSoapExcerpt);
   const reviewCount = comments.length;
   const totalPages = Math.ceil(reviewCount / COMMENTS_PER_PAGE);
   const validCurrentPage = Math.min(Math.max(currentPage, 1), Math.max(totalPages, 1));
@@ -840,11 +848,11 @@ function ReviewsSection({ productSlug, comments, isLoading }: ReviewsSectionProp
   const endIndex = startIndex + COMMENTS_PER_PAGE;
   const paginatedComments = comments.slice(startIndex, endIndex);
   const averageRating =
-    reviewCount > 0
-      ? parseFloat((comments.reduce((sum, c) => sum + c.rating, 0) / reviewCount).toFixed(1))
+    productReviews.length > 0
+      ? parseFloat((productReviews.reduce((sum, c) => sum + c.rating, 0) / productReviews.length).toFixed(1))
       : 5.0;
 
-  const hasAlreadyReviewed = user && comments.some((c) => c.userId === user.id);
+  const hasAlreadyReviewed = user && productReviews.some((c) => c.userId === user.id);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -936,20 +944,22 @@ function ReviewsSection({ productSlug, comments, isLoading }: ReviewsSectionProp
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
           {/* Write a Review Form */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="bg-cream-bg rounded-3xl p-8 border border-soft-beige text-center">
-              <div className="flex justify-center items-baseline gap-2 mb-4">
-                <span className="text-6xl font-display text-primary">
-                  {averageRating.toFixed(1)}
-                </span>
-                <span className="text-xl text-on-surface-variant">/ 5</span>
+            {productReviews.length > 0 && (
+              <div className="bg-cream-bg rounded-3xl p-8 border border-soft-beige text-center">
+                <div className="flex justify-center items-baseline gap-2 mb-4">
+                  <span className="text-6xl font-display text-primary">
+                    {averageRating.toFixed(1)}
+                  </span>
+                  <span className="text-xl text-on-surface-variant">/ 5</span>
+                </div>
+                <div className="flex justify-center mb-2">
+                  <StarRating rating={averageRating} size={24} colorClass="text-amber-500" />
+                </div>
+                <p className="text-sm font-bold uppercase tracking-wider text-on-surface-variant">
+                  Based on {productReviews.length} {productReviews.length === 1 ? 'Review' : 'Reviews'}
+                </p>
               </div>
-              <div className="flex justify-center mb-2">
-                <StarRating rating={averageRating} size={24} colorClass="text-amber-500" />
-              </div>
-              <p className="text-sm font-bold uppercase tracking-wider text-on-surface-variant">
-                Based on {reviewCount} Reviews
-              </p>
-            </div>
+            )}
 
             {!user ? (
               <div className="bg-surface rounded-3xl p-8 border border-soft-beige text-center">
@@ -1078,7 +1088,7 @@ function ReviewsSection({ productSlug, comments, isLoading }: ReviewsSectionProp
             ) : (
               <div className="space-y-6">
                 {paginatedComments.map((c) => {
-                  const isAuthor = user && (user.id === c.userId || user.email === c.userEmail);
+                  const isAuthor = !c.isSoapExcerpt && user && (user.id === c.userId || user.email === c.userEmail);
                   const isEditing = editingId === c.id;
 
                   return (
@@ -1094,7 +1104,9 @@ function ReviewsSection({ productSlug, comments, isLoading }: ReviewsSectionProp
                           <div>
                             <div className="flex items-center gap-2 mb-1">
                               <span className="font-bold text-sm text-primary">{c.userName}</span>
-                              {c.userId > 100 && c.userId <= 106 && (
+                              {c.isSoapExcerpt ? (
+                                <span className="text-xs text-on-surface-variant">Soap review</span>
+                              ) : c.userId > 100 && c.userId <= 106 && (
                                 <span className="text-[9px] font-bold uppercase tracking-wider bg-sage-green text-white px-2 py-0.5 rounded-full flex items-center gap-1">
                                   <Check size={10} /> Verified
                                 </span>

@@ -23,9 +23,10 @@ import {
 interface ChristmasGiftBoxViewProps {
   product: LocalProduct;
   allProducts?: LocalProduct[];
+  children: React.ReactNode;
 }
 
-export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGiftBoxViewProps) {
+export function ChristmasGiftBoxView({ product, allProducts = [], children }: ChristmasGiftBoxViewProps) {
   const { addToCart, toggleCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
 
@@ -477,22 +478,6 @@ export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGif
         </div>
       </section>
 
-      <section className="border-t border-soft-beige py-12 px-5 text-center">
-        <h2 className="font-display text-3xl text-primary mb-8">Feedback on our soaps</h2>
-        <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-soft-beige">
-          {[
-            { name: "Shaily Arya", quote: "It's a very good soap." },
-            { name: "Akrati", quote: "It made my skin feel soft and fresh." },
-            { name: "Priyanka", quote: "Definitely a good choice for daily use." },
-          ].map(({ name, quote }) => (
-            <figure key={name} className="px-5">
-              <blockquote className="font-display text-xl text-primary">“{quote}”</blockquote>
-              <figcaption className="mt-2 text-sm text-on-surface-variant">{name}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
       {/* Christmas gift box FAQs */}
       <section className="bg-cream-bg py-16 md:py-20 border-t border-soft-beige">
         <div className="max-w-[900px] mx-auto px-4 md:px-8">
@@ -597,6 +582,7 @@ export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGif
           </div>
         </section>
       )}
+      {children}
     </SiteLayout>
   );
 }

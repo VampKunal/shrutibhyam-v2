@@ -11,6 +11,7 @@ export interface CommentItem {
   rating: number;
   comment: string;
   date: string;
+  isSoapExcerpt?: boolean;
 }
 
 /**
@@ -76,11 +77,26 @@ async function getSlugByWooId(wooId: number): Promise<string> {
   return "";
 }
 
+const giftBoxSoapExcerpts: Record<string, string> = {
+  "soap-fb-3": "It made my skin feel soft and fresh.",
+  "soap-fb-4": "It's a very good soap.",
+  "soap-fb-5": "Definitely a good choice for daily use.",
+};
+
 /**
  * Get comments for a specific product.
  */
 export async function serverGetComments(productSlug: string): Promise<CommentItem[]> {
-  const defaultComments: CommentItem[] = SOAP_FEEDBACK_COMMENTS.map((c, i) => ({
+  const isGiftBox = productSlug === "christmas-gift-box" || productSlug === "diwali-gift-box";
+  const feedback = isGiftBox
+    ? SOAP_FEEDBACK_COMMENTS.flatMap((review) => {
+        const comment = giftBoxSoapExcerpts[review.id];
+        return comment && review.comment.includes(comment)
+          ? [{ ...review, comment, isSoapExcerpt: true }]
+          : [];
+      })
+    : SOAP_FEEDBACK_COMMENTS;
+  const defaultComments: CommentItem[] = feedback.map((c, i) => ({
     ...c,
     id: `${productSlug}-review-${i + 1}`,
     productSlug,
