@@ -11,7 +11,7 @@ import {
     PURITY,
     BESTSELLERS
 } from "@/constant";
-import { ArrowRight, Star, Quote, Instagram, Facebook, Linkedin, ChevronLeft, ChevronRight, Youtube, Leaf } from "lucide-react";
+import { ArrowRight, Star, Quote, Instagram, Facebook, Linkedin, ChevronLeft, ChevronRight, Youtube, Leaf, Play } from "lucide-react";
 import { getWooProducts } from "@/lib/api/woocommerce.functions";
 import { getHomeData } from "@/lib/api/sanity.functions";
 import { Partners } from "@/components/site/Partners";
@@ -21,6 +21,25 @@ import { scrollContainerLeft, scrollContainerRight } from "@/lib/scroll";
 import { PriceDisplay } from "@/components/ui/PriceDisplay";
 import { PortableText } from "@portabletext/react";
 
+
+// Newest first. Sanity's Social Rituals gallery can override these three posts.
+const instagramPosts = [
+    {
+        image: "/instagram/DhGU8IcSc0D.webp",
+        link: "https://www.instagram.com/shrutibhyam/reel/DhGU8IcSc0D/",
+        alt: "Packing a Christmas gift box of handmade soaps",
+    },
+    {
+        image: "/instagram/DhDpCpOEUt2.webp",
+        link: "https://www.instagram.com/shrutibhyam/p/DhDpCpOEUt2/",
+        alt: "A handful of Shrutibhyam soap bars",
+    },
+    {
+        image: "/instagram/DhBOAGlSz7R.webp",
+        link: "https://www.instagram.com/shrutibhyam/p/DhBOAGlSz7R/",
+        alt: "Christmas tree made of soaps above a red gift box",
+    },
+];
 
 export const Route = createFileRoute("/")({
     head: () => ({
@@ -111,21 +130,13 @@ function Home() {
             { value: "0%", label: "Synthetics" }
         ];
 
-    const socialRituals = homeData?.socialRituals?.heading
-        ? homeData.socialRituals
-        : {
-            heading: "Follow Our Journey",
-            description: "We share daily inspiration, Ayurvedic wisdom, slow-beauty rituals, and updates from Gurugram. Join our community online.",
-            images: [
-                { image: IMG.img1, link: CONTACT_INFO.instagram2 },
-                { image: IMG.img2, link: CONTACT_INFO.instagram2 },
-                { image: IMG.img3, link: CONTACT_INFO.instagram2 },
-                { image: IMG.img4, link: CONTACT_INFO.instagram2 },
-                { image: IMG.img5, link: CONTACT_INFO.instagram2 },
-                { image: IMG.img6, link: CONTACT_INFO.instagram2 }
-            ]
-        };
-
+    const socialRituals = homeData?.socialRituals ?? {};
+    const manualPosts = (socialRituals.images ?? []).filter(
+        (post: { image: string; link: string }) =>
+            post?.image && /^https:\/\/(?:www\.)?instagram\.com\/(?:shrutibhyam\/)?(?:p|reel)\/[\w-]+/i.test(post.link)
+    );
+    const socialImages: { image: string; link: string; alt?: string }[] =
+        manualPosts.length >= 3 ? manualPosts.slice(0, 3) : instagramPosts;
     const craftedWithIntention = homeData?.craftedWithIntention || null;
     const communityData = homeData?.communityExperiences || null;
 
@@ -484,11 +495,11 @@ function Home() {
                     <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 items-center">
                         <div className="space-y-6">
                             <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-sage-green block">Social Rituals</span>
-                            <h2 className="font-display text-3xl md:text-4xl text-primary leading-tight">{socialRituals.heading}</h2>
+                            <h2 className="font-display text-3xl md:text-4xl text-primary leading-tight">{socialRituals.heading || "Follow Our Journey"}</h2>
                             <p className="text-sm text-on-surface-variant leading-relaxed">
-                                {socialRituals.description}
+                                {socialRituals.description || "We share daily inspiration, Ayurvedic wisdom, slow-beauty rituals, and updates from Gurugram. Join our community online."}
                             </p>
-                            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                            <div className="flex flex-wrap gap-3 pt-2">
                                 <a
                                     href={CONTACT_INFO.instagram2}
                                     target="_blank"
@@ -523,10 +534,18 @@ function Home() {
                                 </a>
                             </div>
                         </div>
-                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                            {socialRituals.images.map((imgData: any, i: number) => (
-                                <a key={i} href={imgData.link} target="_blank" rel="noopener noreferrer" className="relative rounded-lg overflow-hidden border border-soft-beige bg-surface block aspect-square group">
-                                    <img src={imgData.image} alt={`Instagram preview ${i + 1}`} className="w-full h-full object-cover opacity-95 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500" loading="lazy" />
+                        <div className="grid grid-cols-3 gap-2 sm:gap-4">
+                            {socialImages.map(({ image, link, alt }, i) => (
+                                <a key={link} href={link} target="_blank" rel="noopener noreferrer"
+                                    aria-label={`Open on Instagram — ${alt || "Shrutibhyam post " + (i + 1)}`}
+                                    className="group relative isolate block aspect-[9/16] overflow-hidden rounded-xl bg-soft-beige focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                                    <img src={image} alt="" aria-hidden="true" loading="lazy"
+                                        className="absolute inset-0 h-full w-full scale-125 object-cover blur-xl brightness-75" />
+                                    <img src={image} alt={alt || ""} loading="lazy"
+                                        className="relative h-full w-full object-contain transition-transform motion-safe:group-hover:scale-[1.015]" />
+                                    <span className="absolute right-2 top-2 rounded-full bg-black/45 p-1.5 text-white sm:right-3 sm:top-3">
+                                        {link.includes("/reel/") ? <Play size={15} fill="currentColor" /> : <Instagram size={15} />}
+                                    </span>
                                 </a>
                             ))}
                         </div>
