@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { Calendar, MapPin } from "lucide-react";
-import { CONTACT_INFO, EVENT_TESTIMONIALS } from "@/constant";
+import { PetFarmEvent, petFarmStart } from "@/components/site/PetFarmEvent";
+import { CONTACT_INFO } from "@/constant";
 import { useQuery } from "@tanstack/react-query";
 import { getEvents } from "@/lib/api/sanity.functions";
 
@@ -22,6 +23,7 @@ function Events() {
   });
 
   const activeEvents = eventsData || [];
+  const bookingOpen = Date.now() < Date.parse(petFarmStart);
 
   return (
     <SiteLayout>
@@ -30,7 +32,7 @@ function Events() {
           <span className="inline-block px-4 py-1 bg-soft-beige rounded-full text-xs font-semibold uppercase tracking-[0.15em] text-deep-charcoal mb-4">Gather & Grow</span>
           <h1 className="font-display text-4xl md:text-5xl text-primary mb-4">Gatherings & Corporate Wellness</h1>
           <p className="text-base text-on-surface-variant max-w-2xl mx-auto">
-            {activeEvents.length === 0 && !isLoading
+            {!bookingOpen && activeEvents.length === 0 && !isLoading
               ? "No public events are scheduled right now. Follow us on Instagram to know first when the next retreat, workshop, or sound healing session is announced."
               : "Discover our upcoming gatherings and past events."}
           </p>
@@ -49,10 +51,14 @@ function Events() {
         className="relative py-20"
       >
         <div className="relative z-10 max-w-[1100px] mx-auto px-4 md:px-6 space-y-6">
+          <PetFarmEvent bookingOpen={bookingOpen} />
+
+          {activeEvents.length > 0 && (
           <div className="text-center mb-10">
             <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-sage-green block mb-2">Where We've Been</span>
             <h2 className="font-display text-3xl md:text-4xl text-primary mb-2">Events & Gatherings</h2>
           </div>
+          )}
 
           {isLoading ? (
             <div className="text-center py-10 text-on-surface-variant">Loading events...</div>

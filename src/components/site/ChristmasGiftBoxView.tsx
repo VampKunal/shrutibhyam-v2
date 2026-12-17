@@ -14,10 +14,6 @@ import {
   ShieldCheck,
   Plus,
   Minus,
-  Gift,
-  Flame,
-  Leaf,
-  Package,
   MessageCircle,
   Star,
   Instagram,
@@ -105,9 +101,9 @@ export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGif
         <Sparkles size={14} className="text-amber-300 animate-pulse shrink-0" />
         <span className="font-serif italic font-semibold">A little Christmas care, wrapped with love</span>
         <span className="hidden sm:inline text-amber-400/80">•</span>
-        <span className="hidden sm:inline">🎄 Limited Christmas Edition</span>
+        <span className="hidden sm:inline">Limited Christmas Edition</span>
         <span className="hidden sm:inline text-amber-400/80">•</span>
-        <span className="hidden md:inline">🚚 Free shipping with Razorpay · COD shipping ₹60</span>
+        <span className="hidden md:inline">Free shipping with Razorpay · COD shipping ₹60</span>
         <Sparkles size={14} className="text-amber-300 animate-pulse shrink-0" />
       </div>
 
@@ -122,7 +118,7 @@ export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGif
               ← Back to Shop
             </Link>
             <span className="text-[11px] uppercase tracking-wider font-semibold text-amber-900 bg-amber-100/90 px-3.5 py-1 rounded-full border border-amber-300">
-              🎄 Christmas Special • Limited Edition
+              Christmas Special • Limited Edition
             </span>
           </div>
 
@@ -215,15 +211,12 @@ export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGif
 
                 <div className="space-y-2 pt-2 border-t border-amber-200/60 text-xs">
                   <p className="text-amber-900 font-bold flex items-center gap-2">
-                    <span>🎄</span>
                     <span>Limited Christmas Edition</span>
                   </p>
                   <p className="text-amber-900 flex items-center gap-2 font-medium">
-                    <span>🎁</span>
                     <span><strong className="text-amber-950 font-bold">Christmas candles FREE</strong> in every box</span>
                   </p>
                   <p className="text-emerald-700 flex items-center gap-2 font-medium">
-                    <Truck size={14} className="text-emerald-700 shrink-0" />
                     <span><strong>Free shipping with Razorpay.</strong> COD shipping is ₹60.</span>
                   </p>
                 </div>
@@ -232,29 +225,29 @@ export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGif
               {/* Your Box Includes (Primary Checklist) */}
               <div className="bg-white border-2 border-amber-200 rounded-2xl p-5 mb-6 shadow-sm">
                 <h3 className="font-display text-base text-primary font-bold mb-3 flex items-center gap-2">
-                  <span>✨</span> What's inside
+                  What's inside
                 </h3>
                 <ul className="space-y-2.5 text-xs text-primary">
                   <li className="flex items-start gap-2.5">
-                    <span className="text-emerald-600 font-bold text-sm leading-none mt-0.5">✔️</span>
+                    <Check size={15} className="text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
                     <span className="leading-relaxed">
                       <strong>2 surprise Shrutibhyam cold-process soap bars (100 g each)</strong>
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-emerald-600 font-bold text-sm leading-none mt-0.5">✔️</span>
+                    <Check size={15} className="text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
                     <span className="leading-relaxed">
                       <strong>1 natural loofah</strong>
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <span className="text-emerald-600 font-bold text-sm leading-none mt-0.5">✔️</span>
+                    <Check size={15} className="text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
                     <span className="leading-relaxed">
                       <strong>A reusable red gift box with satin ribbon</strong>
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5 bg-amber-50 p-2.5 rounded-xl border border-amber-200/80">
-                    <span className="text-base leading-none">🎁</span>
+                    <Check size={15} className="text-amber-800 shrink-0 mt-0.5" aria-hidden="true" />
                     <span className="text-amber-950 font-semibold leading-relaxed">
                       <strong>FREE:</strong> Christmas candles
                     </span>
@@ -412,14 +405,11 @@ export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGif
             {/* Item 1 */}
             <div className="bg-white rounded-2xl p-6 border border-soft-beige shadow-xs flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl mb-4">
-                  🧼
-                </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 inline-block mb-2">
                   Handcrafted Soaps
                 </span>
                 <h3 className="font-display text-lg text-primary mb-2 font-bold">
-                  2 Surprise Handcrafted Cold Process Soaps 🎉
+                  2 Surprise Handcrafted Cold Process Soaps
                 </h3>
                 <p className="text-xs text-on-surface-variant leading-relaxed">
                   Two surprise Shrutibhyam cold-process soap bars, 100 g each, handpicked from Lavender Calm, Earthy Turmeric and Neem Purify.
@@ -433,9 +423,6 @@ export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGif
             {/* Item 2 */}
             <div className="bg-white rounded-2xl p-6 border border-soft-beige shadow-xs flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl mb-4">
-                  🌿
-                </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 inline-block mb-2">
                   Exfoliating Bath Tool
                 </span>
@@ -454,9 +441,6 @@ export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGif
             {/* Item 3 */}
             <div className="bg-white rounded-2xl p-6 border border-soft-beige shadow-xs flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-2xl mb-4">
-                  🎁
-                </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-red-800 bg-red-50 px-2.5 py-1 rounded-full border border-red-200 inline-block mb-2">
                   Luxury Packaging
                 </span>
@@ -475,9 +459,6 @@ export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGif
             {/* Item 4 */}
             <div className="bg-gradient-to-br from-amber-50 to-orange-50/70 rounded-2xl p-6 border-2 border-amber-300 shadow-sm flex flex-col justify-between">
               <div>
-                <div className="w-12 h-12 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-2xl mb-4">
-                  🎄
-                </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-white bg-amber-700 px-2.5 py-1 rounded-full inline-block mb-2">
                   FREE Christmas Gift
                 </span>
@@ -493,6 +474,22 @@ export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGif
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-soft-beige py-12 px-5 text-center">
+        <h2 className="font-display text-3xl text-primary mb-8">Feedback on our soaps</h2>
+        <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-soft-beige">
+          {[
+            { name: "Shaily Arya", quote: "It's a very good soap." },
+            { name: "Akrati", quote: "It made my skin feel soft and fresh." },
+            { name: "Priyanka", quote: "Definitely a good choice for daily use." },
+          ].map(({ name, quote }) => (
+            <figure key={name} className="px-5">
+              <blockquote className="font-display text-xl text-primary">“{quote}”</blockquote>
+              <figcaption className="mt-2 text-sm text-on-surface-variant">{name}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -521,7 +518,7 @@ export function ChristmasGiftBoxView({ product, allProducts = [] }: ChristmasGif
           <div className="bg-white rounded-3xl p-8 md:p-12 border-2 border-amber-200 shadow-md flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-3 text-center md:text-left">
               <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-3 py-1 rounded-full border border-amber-300 font-semibold">
-                📦 Bulk & Corporate Gifting
+                Bulk & Corporate Gifting
               </span>
               <h3 className="font-display text-2xl md:text-3xl text-primary font-bold">
                 Bulk and corporate orders welcome
