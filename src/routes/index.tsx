@@ -344,6 +344,9 @@ function Home() {
                 </div>
             </section>
 
+            {/* Testimonials */}
+            <TestimonialsGallery communityData={communityData} />
+
             {/* Crafted With Care / The Ingredient Story */}
             <section className="relative py-8 md:py-10 bg-[#FFFAF3]/60">
                 <div className="max-w-[1400px] mx-auto px-4 md:px-8">
@@ -429,12 +432,6 @@ function Home() {
                     </div>
                 </div>
             </section>
-
-
-
-            {/* Testimonials */}
-            <TestimonialsGallery communityData={communityData} />
-
 
             {/* Stats Section */}
             <section
