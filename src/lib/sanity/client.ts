@@ -14,6 +14,15 @@ export function urlFor(source: any) {
   return builder.image(source);
 }
 
+const socialFields = `socialRituals {
+      heading,
+      description,
+      "images": images[] {
+        "image": image.asset->url,
+        link
+      }
+    }`;
+
 // Reusable GROQ queries
 export const queries = {
   // Get product enrichment data matching the WooCommerce slug
@@ -81,14 +90,8 @@ export const queries = {
       },
       "verifiedReviews": verifiedReviews[].asset->url
     },
-    "socialRituals": socialRituals {
-      heading,
-      description,
-      "images": images[] {
-        "image": image.asset->url,
-        link
-      }
-    }
+    "socialRituals": ${socialFields}
+
   }`,
   // Get about page data
   about: `*[_type == "about"][0] {
@@ -134,6 +137,7 @@ export const queries = {
       tag,
       desc
     },
-    "gallery": gallery[].asset->url
+    "gallery": gallery[].asset->url,
+    "socialRituals": *[_type == "home"][0].${socialFields}
   }`
 };

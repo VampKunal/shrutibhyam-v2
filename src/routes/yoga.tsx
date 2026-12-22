@@ -3,7 +3,8 @@ import { SiteLayout } from "@/components/site/Layout";
 import { IMG, PRACTICES } from "@/constant";
 import { ArrowRight } from "lucide-react";
 import { getYogaData } from "@/lib/api/sanity.functions";
-import { PortableText } from "@portabletext/react";
+import { YogaGallery } from "@/components/site/YogaGallery";
+import { SocialRituals } from "@/components/site/SocialRituals";
 
 export const Route = createFileRoute("/yoga")({
   head: () => ({
@@ -67,24 +68,8 @@ function Yoga() {
         </div>
       </section>
 
-
-      {yogaData?.gallery?.length > 0 && (
-        <section className="relative py-8 md:py-10 bg-fixed bg-center">
-          <div className="relative z-10 max-w-[1200px] mx-auto px-4 md:px-6">
-            <div className="text-center mb-12">
-              <h2 className="font-display text-3xl md:text-4xl text-primary mb-2">Yoga Studio</h2>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              {yogaData.gallery.map((img: string, i: number) => (
-                <div key={i} className="relative rounded-lg overflow-hidden border border-soft-beige bg-surface block aspect-square group">
-                  <img src={img} alt={`Yoga Gallery ${i + 1}`} className="w-full h-full object-cover opacity-95 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500" loading="lazy" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
+      <YogaGallery additionalImages={yogaData?.gallery} />
+      <SocialRituals content={yogaData?.socialRituals} />
     </SiteLayout>
   );
 }
