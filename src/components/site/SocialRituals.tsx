@@ -20,23 +20,50 @@ const instagramPosts = [
   },
 ];
 
+const yogaPosts = [
+  {
+    image: "/instagram/DhOGsczuSR_.webp",
+    link: "https://www.instagram.com/shrutibhyamyog/reel/DhOGsczuSR_/",
+    alt: "Kneeling forward stretch on a yoga mat",
+  },
+  {
+    image: "/instagram/DhLf7cruZVA.webp",
+    link: "https://www.instagram.com/shrutibhyamyog/reel/DhLf7cruZVA/",
+    alt: "Cobra pose during a home yoga practice",
+  },
+  {
+    image: "/instagram/DhLKGl9GAmg.webp",
+    link: "https://www.instagram.com/shrutibhyamyog/p/DhLKGl9GAmg/",
+    alt: "Seated twist beside a sunlit window",
+  },
+];
+
 type SocialContent = {
   heading?: string;
   description?: string;
   images?: { image: string; link: string; alt?: string }[];
 };
 
-export function SocialRituals({ content }: { content?: SocialContent | null }) {
+export function SocialRituals({
+  content,
+  yoga = false,
+}: {
+  content?: SocialContent | null;
+  yoga?: boolean;
+}) {
   const socialRituals = content ?? {};
   const manualPosts = (socialRituals.images ?? []).filter(
     (post: { image: string; link: string }) =>
       post?.image &&
       /^https:\/\/(?:www\.)?instagram\.com\/(?:shrutibhyam\/)?(?:p|reel)\/[\w-]+/i.test(post.link),
   );
-  const socialImages: { image: string; link: string; alt?: string }[] =
-    manualPosts.length >= 3 ? manualPosts.slice(0, 3) : instagramPosts;
+  const socialImages: { image: string; link: string; alt?: string }[] = yoga
+    ? yogaPosts
+    : manualPosts.length >= 3
+      ? manualPosts.slice(0, 3)
+      : instagramPosts;
   return (
-    <section className="relative py-8 md:py-10 bg-fixed bg-center bg-[#FFFAF3]/60">
+    <section id="social-rituals" className="scroll-mt-28 relative py-8 md:py-10 bg-fixed bg-center bg-[#FFFAF3]/60">
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 items-center">
           <div className="space-y-6">
@@ -52,7 +79,7 @@ export function SocialRituals({ content }: { content?: SocialContent | null }) {
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <a
-                href={CONTACT_INFO.instagram2}
+                href={yoga ? CONTACT_INFO.instagram : CONTACT_INFO.instagram2}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="interactive-card flex items-center justify-center gap-2 bg-transparent border border-primary text-primary text-xs font-semibold uppercase tracking-[0.12em] px-4 py-3 hover:bg-soft-beige hover:text-primary shrink-0"

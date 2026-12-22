@@ -69,7 +69,7 @@ function Yoga() {
       </section>
 
       <YogaGallery additionalImages={yogaData?.gallery} />
-      <SocialRituals content={yogaData?.socialRituals} />
+      <SocialRituals yoga content={{ description: "Follow @shrutibhyamyog for yoga flows, sound healing sessions, and glimpses of life in our Gurugram studio." }} />
     </SiteLayout>
   );
 }
